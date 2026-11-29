@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Poppins } from 'next/font/google'
 import './globals.css'
 import { Footer } from './footer'
 import { ThemeProvider } from 'next-themes'
+import { Analytics } from '@vercel/analytics/next'
 import { HERO } from './data'
 import { WEBSITE_URL } from '@/lib/constants'
 import { Container } from '@/components/container'
@@ -86,6 +87,7 @@ export default function RootLayout({
             </Container>
           </div>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )
