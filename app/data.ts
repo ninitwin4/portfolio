@@ -345,7 +345,7 @@ export const PROJECTS: Project[] = [
     customPage: true,
     title: 'AT LAST',
     tagline:
-      'From two drafts to one investor-ready system: the deck, the teaser and the data room.',
+      'From two drafts to one investor-ready system: the deck, the teaser, the data room and the website.',
     tags: ['Product Design', 'Strategy', 'Hospitality', 'Real Estate'],
     year: '2026',
     role: 'Product Design & Strategy (part-time)',
@@ -878,7 +878,7 @@ export const AT_LAST = {
   eyebrow: 'Portfolio case study · Hospitality',
   title: 'AT LAST',
   subtitle:
-    'From two drafts to one investor-ready system: the deck, the teaser and the data room.',
+    'From two drafts to one investor-ready system: the deck, the teaser, the data room and the website.',
   meta: [
     { label: 'Role', value: 'Product design & strategy' },
     { label: 'Deliverables', value: 'Deck, teaser, data room, website' },
