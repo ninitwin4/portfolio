@@ -29,8 +29,11 @@ const SECTION_VIEWPORT = { once: true, margin: '-10% 0px' as const }
 const HERO_FIRST_NAME = 'Ni Ni'
 const HERO_LAST_NAME = 'Tin Win'
 
+// Phones get a bigger name (20vw): each line is only ~3.7em wide, so it
+// still fits with room for the portrait's hover stretch. From sm up the
+// original size applies.
 const heroTitleClass =
-  'hero-display hero-gradient-text text-[clamp(2.75rem,9vw,6rem)] font-bold leading-[1.05] tracking-[-0.03em] text-balance'
+  'hero-display hero-gradient-text text-[clamp(2.75rem,20vw,5rem)] sm:text-[clamp(2.75rem,9vw,6rem)] font-bold leading-[1.05] tracking-[-0.03em] text-balance'
 
 const sectionHeadingClass =
   'font-mono text-base font-medium uppercase tracking-widest text-accent-violet'
@@ -145,7 +148,8 @@ export default function Home() {
         className="relative flex min-h-svh flex-col justify-center py-24"
       >
         <Container>
-          {/* Name split around the portrait: "Ni Ni (photo) Tin Win". */}
+          {/* Name split around the portrait, always on two lines at every
+              width: "Ni Ni (photo)" / "Tin Win". */}
           <h1
             aria-label={HERO.name}
             className={`${heroTitleClass} flex flex-wrap items-center gap-x-[0.22em]`}
@@ -154,6 +158,8 @@ export default function Home() {
               {HERO_FIRST_NAME}
             </TextEffect>
             <HeroPortrait delay={0.45} />
+            {/* Zero-height, full-width flex item: forces the line break. */}
+            <span aria-hidden="true" className="basis-full" />
             <TextEffect as="span" preset="fade" per="char" delay={0.6}>
               {HERO_LAST_NAME}
             </TextEffect>
