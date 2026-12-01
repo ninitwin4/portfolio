@@ -884,8 +884,9 @@ export const AT_LAST = {
     { label: 'Deliverables', value: 'Deck, teaser, data room, website' },
     { label: 'Year', value: '2026' },
   ],
+  website: 'https://www.designgroup42.com/in-the-field',
   about:
-    "A high-desert hospitality estate (distillery, restaurant, villas and event venue) was preparing to raise capital. The material existed in two drafts that didn't agree: an advisory firm's dense market and financial analysis, and the founder's story outline. The goal was a 45-slide deck that flows, with the deeper detail moved into a data room.",
+    "A high-desert hospitality estate was preparing to raise capital. The material existed in two drafts that didn't agree: an advisory firm's dense market and financial analysis, and the founder's story outline. The goal was a 45-slide deck that flows, with the deeper detail moved into a data room, and a website refresh.",
   roleLead: 'Think like a PM, build like an engineer.',
   role: [
     {
@@ -901,7 +902,7 @@ export const AT_LAST = {
     {
       title: 'Design',
       tag: 'Design craft',
-      body: 'Built the design system (type, palette, grid and photo treatment) and applied it across the deck, teaser and documents. Rendered the concept site plan.',
+      body: 'Built the design system (type, palette, grid and photo treatment) and applied it across the deck, teaser and documents, and the website refresh. Rendered the concept site plan.',
     },
   ],
   pages: [
@@ -940,8 +941,8 @@ export const AT_LAST = {
     { value: '3', label: 'Disclosure tiers' },
     { value: '1', label: 'Source of truth' },
   ],
-  closing: "If there's a problem to solve, I find a way.",
-  confidentiality: 'Financial figures blurred for client confidentiality',
+  confidentiality:
+    'Financial figures and text blurred for client confidentiality.',
 }
 
 export const TIMELINE: TimelineEntry[] = [
@@ -956,7 +957,7 @@ export const TIMELINE: TimelineEntry[] = [
     title: 'Product design & strategy for a hospitality capital raise',
     date: '2026',
     description:
-      'Turned two conflicting drafts into one investor-ready deck, teaser and data room.',
+      'Turned two conflicting drafts into one investor-ready deck, teaser and data room, plus a website refresh.',
   },
   {
     id: 'ai-data-operations',

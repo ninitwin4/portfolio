@@ -91,6 +91,14 @@ export default function AtLastPage() {
               </div>
             ))}
           </dl>
+          <a
+            href={AT_LAST.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${label} inline-flex w-fit items-center gap-1.5 border border-[#E4E1D6]/40 px-2.5 py-1 text-[10px] text-[#E4E1D6] transition-colors hover:border-[#E4E1D6] hover:text-[#EEE9E3]`}
+          >
+            Visit the website <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
 
@@ -150,19 +158,9 @@ export default function AtLastPage() {
                 </figure>
               ))}
             </div>
-          </div>
-
-          <div className="flex flex-col items-start gap-4 border-t border-[#B5A99C] pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-lg">
-              The full case study and the 10-slide deck are available on
-              request.
+            <p className={`${label} text-[#57574A]`}>
+              {AT_LAST.confidentiality}
             </p>
-            <Link
-              href="/#contact"
-              className="inline-flex shrink-0 items-center gap-2 bg-[#2B2622] px-6 py-3 text-sm tracking-[0.2em] text-[#EEE9E3] uppercase transition-colors hover:bg-[#63644F]"
-            >
-              Request the full case study <span aria-hidden="true">→</span>
-            </Link>
           </div>
         </div>
       </section>
@@ -181,22 +179,6 @@ export default function AtLastPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="bg-[#2B2622] text-[#EEE9E3]">
-        <div
-          className={`${wrap} flex flex-col gap-6 py-14 sm:flex-row sm:items-end sm:justify-between`}
-        >
-          <p className={`${displayFont} text-3xl text-balance sm:text-4xl`}>
-            {AT_LAST.closing}
-          </p>
-          <div className="space-y-1 sm:shrink-0 sm:text-right">
-            <p className={label}>Ni Ni · ninitinwin.com</p>
-            <p className={`${label} text-[#B5A99C]`}>
-              {AT_LAST.confidentiality}
-            </p>
-          </div>
-        </div>
       </section>
     </main>
   )
