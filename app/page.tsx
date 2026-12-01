@@ -9,6 +9,7 @@ import { TextEffect } from '@/components/ui/text-effect'
 import Link from 'next/link'
 import { AnimatedBackground } from '@/components/ui/animated-background'
 import { ContactForm } from '@/components/contact-form'
+import { HeroPortrait } from '@/components/hero-portrait'
 import { ProjectCard } from '@/components/project-card'
 import { Container } from '@/components/container'
 import { getSectionReveal, sectionRevealTransition } from '@/lib/motion'
@@ -23,6 +24,10 @@ import {
 } from './data'
 
 const SECTION_VIEWPORT = { once: true, margin: '-10% 0px' as const }
+
+// The hero portrait sits between these two halves of HERO.name.
+const HERO_FIRST_NAME = 'Ni Ni'
+const HERO_LAST_NAME = 'Tin Win'
 
 const heroTitleClass =
   'hero-display hero-gradient-text text-[clamp(2.75rem,9vw,6rem)] font-bold leading-[1.05] tracking-[-0.03em] text-balance'
@@ -140,15 +145,19 @@ export default function Home() {
         className="relative flex min-h-svh flex-col justify-center py-24"
       >
         <Container>
-          <TextEffect
-            as="h1"
-            preset="fade"
-            per="char"
-            className={heroTitleClass}
-            delay={0.2}
+          {/* Name split around the portrait: "Ni Ni (photo) Tin Win". */}
+          <h1
+            aria-label={HERO.name}
+            className={`${heroTitleClass} flex flex-wrap items-center gap-x-[0.22em]`}
           >
-            {HERO.name}
-          </TextEffect>
+            <TextEffect as="span" preset="fade" per="char" delay={0.2}>
+              {HERO_FIRST_NAME}
+            </TextEffect>
+            <HeroPortrait delay={0.45} />
+            <TextEffect as="span" preset="fade" per="char" delay={0.6}>
+              {HERO_LAST_NAME}
+            </TextEffect>
+          </h1>
 
           <div className="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-12">
             <p className="text-lg leading-relaxed text-foreground text-balance">

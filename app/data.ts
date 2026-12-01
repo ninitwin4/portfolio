@@ -145,13 +145,13 @@ type BlogPost = {
 export const HERO = {
   name: 'Ni Ni Tin Win',
   // Not shown on the page; used for the browser tab and link previews.
-  title: 'Product Engineer',
+  title: 'Product Builder',
   // Matches the LinkedIn banner line.
   tagline: 'I turn real-world problems into AI products that work.',
   // Right-hand column of the hero. Mirrors the LinkedIn headline.
   // "\n" forces a line break (the paragraph uses whitespace-pre-line).
   intro: [
-    'Product engineer and operator turned builder.\nBuilder of MatchingEngine, an open-source AI compatibility engine.',
+    'Product builder with roots in engineering, design, and operations.\nCreator of MatchingEngine, an open-source AI compatibility engine.',
     'AI systems, product design, and data operations.',
   ],
 }
