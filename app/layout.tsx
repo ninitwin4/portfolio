@@ -77,7 +77,7 @@ export default function RootLayout({
         className={`${geist.variable} ${geistMono.variable} ${displayFont.variable} font-sans tracking-tight antialiased`}
       >
         <ThemeProvider
-          enableSystem={true}
+          enableSystem={false}
           attribute="class"
           storageKey="theme"
           defaultTheme="light"

@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatedBackground } from '@/components/ui/animated-background'
-import { MonitorIcon, MoonIcon, SunIcon } from 'lucide-react'
+import { MoonIcon, SunIcon } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 
@@ -16,15 +16,11 @@ const THEMES_OPTIONS = [
     id: 'dark',
     icon: <MoonIcon className="h-4 w-4" />,
   },
-  {
-    label: 'System',
-    id: 'system',
-    icon: <MonitorIcon className="h-4 w-4" />,
-  },
 ]
 
-// Light / Dark / System picker. Used in the footer and at the top of the
-// homepage; both copies read the same next-themes state, so they stay in step.
+// Light / Dark picker. Used in the footer and at the top of the homepage;
+// both copies read the same next-themes state, so they stay in step. There is
+// deliberately no "System" option: light purple is the site default.
 export function ThemeSwitch() {
   const [mounted, setMounted] = useState(false)
   const { theme, setTheme } = useTheme()
@@ -32,6 +28,13 @@ export function ThemeSwitch() {
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  // Visitors who picked the old "System" option go back to the default.
+  useEffect(() => {
+    if (theme === 'system') {
+      setTheme('light')
+    }
+  }, [theme, setTheme])
 
   // The saved theme is only known on the client.
   if (!mounted) {
