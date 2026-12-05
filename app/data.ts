@@ -987,6 +987,13 @@ export const TIMELINE: TimelineEntry[] = [
   },
 ]
 
+// Invitation above the contact form; the arrow below it points at the form.
+export const CONTACT = {
+  heading: "Let's build together",
+  intro:
+    'Have a product idea, an open role, or a problem worth solving? Send me a note.',
+}
+
 export const FOOTER_SOCIAL_LINKS: SocialLink[] = [
   { label: 'GitHub', href: 'https://github.com/ninitwin4' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ni-ni-tin-win/' },

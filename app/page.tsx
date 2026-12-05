@@ -16,6 +16,7 @@ import { getSectionReveal, sectionRevealTransition } from '@/lib/motion'
 import {
   ABOUT,
   BLOG_ENABLED,
+  CONTACT,
   BLOG_POSTS,
   HERO,
   HERO_LINKS,
@@ -326,6 +327,27 @@ export default function Home() {
         <h2 className={`${sectionHeadingClass} mb-5`}>
           Contact
         </h2>
+        <div className="mb-8 space-y-2">
+          <p className="text-2xl font-medium text-foreground text-balance">
+            {CONTACT.heading}
+          </p>
+          <p className="text-muted text-pretty">{CONTACT.intro}</p>
+          {/* Points down at the form; bounces unless motion is reduced. */}
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className={`mt-4 text-accent ${prefersReducedMotion ? '' : 'animate-bounce-slow'}`}
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
         <ContactForm />
       </motion.section>
 
