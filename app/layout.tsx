@@ -11,7 +11,11 @@ import { Container } from '@/components/container'
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0b0d12',
+  // Browser bar colour; follows the visitor's OS preference.
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f0fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0d12' },
+  ],
 }
 
 const siteTitle = `${HERO.name} — ${HERO.title}`
@@ -76,7 +80,7 @@ export default function RootLayout({
           enableSystem={true}
           attribute="class"
           storageKey="theme"
-          defaultTheme="dark"
+          defaultTheme="light"
         >
           <div className="flex min-h-screen w-full flex-col">
             {/* No width cap here - pages own their own Container so the hero

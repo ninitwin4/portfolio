@@ -19,12 +19,17 @@
 }
 
 :root {
-  --theme-background: #fafafa;
-  --theme-surface: #ffffff;
-  --theme-border: #e4e4e7;
-  --theme-foreground: #18181b;
-  --theme-muted: #71717a;
-  --theme-accent: #0891b2;
+  /* Light theme: light purple. --theme-background is the flat lavender (used
+     as the page colour and in the mobile browser bar); the gradient wash on
+     top of it is drawn by body::before below. Text colours are checked for
+     at least 4.5:1 contrast against the pinkest corner of the wash. */
+  --theme-background: #f4f0fc;
+  --theme-background-wash: #ebd8f0;
+  --theme-surface: #fbf9fe;
+  --theme-border: #e2d8f1;
+  --theme-foreground: #1c1530;
+  --theme-muted: #5f5677;
+  --theme-accent: #0e7490;
   --theme-accent-violet: #7c3aed;
 
   --sh-class: #7aa2f7;
@@ -59,6 +64,21 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Light theme only: a soft lavender-to-pink wash, pinned to the viewport so
+   every screen shows the whole gradient however long the page is. */
+html:not(.dark) body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top right,
+    var(--theme-background-wash),
+    var(--theme-background) 60%
+  );
 }
 
 /* Display face for the hero name. Set here rather than via a Tailwind font
