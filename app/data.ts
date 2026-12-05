@@ -947,17 +947,11 @@ export const AT_LAST = {
 
 export const TIMELINE: TimelineEntry[] = [
   {
-    id: 'ai-systems-transition',
-    title: 'Made the full transition to building AI systems',
-    date: '2026',
-    description: 'Deepening AI engineering.',
-  },
-  {
-    id: 'at-last',
-    title: 'Product design & strategy for a hospitality capital raise',
-    date: '2026',
+    id: 'product-building',
+    title: 'Building products end to end: strategy, design, code, GTM',
+    date: '2026 — Present',
     description:
-      'Turned two conflicting drafts into one investor-ready deck, teaser and data room, plus a website refresh.',
+      'Shipped MatchingEngine, RoomFit and a voice agent; led design and strategy for a hospitality capital raise.',
   },
   {
     id: 'ai-data-operations',
