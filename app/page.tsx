@@ -10,6 +10,7 @@ import Link from 'next/link'
 import { AnimatedBackground } from '@/components/ui/animated-background'
 import { ContactForm } from '@/components/contact-form'
 import { HeroPortrait } from '@/components/hero-portrait'
+import { ThemeSwitch } from '@/components/theme-switch'
 import { ProjectCard } from '@/components/project-card'
 import { Container } from '@/components/container'
 import { getSectionReveal, sectionRevealTransition } from '@/lib/motion'
@@ -148,6 +149,12 @@ export default function Home() {
         id="hero"
         className="relative flex min-h-svh flex-col justify-center py-24"
       >
+        {/* Theme picker up front, so visitors can switch before scrolling.
+            The footer has the same control. */}
+        <Container className="absolute inset-x-0 top-6 flex justify-end">
+          <ThemeSwitch />
+        </Container>
+
         <Container>
           {/* Name split around the portrait, always on two lines at every
               width: "Ni Ni (photo)" / "Tin Win". */}
