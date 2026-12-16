@@ -202,15 +202,25 @@ export default function Home() {
             {/* One gradient across the whole line; each word starts pale and
                 fills in turn (CSS only, see .hero-fill-word). */}
             <p className="hero-display hero-gradient-text text-4xl leading-[1.1] font-bold tracking-[-0.02em] text-balance sm:text-5xl">
-              {HERO.tagline.split(' ').map((word, i) => (
-                <span
-                  key={i}
-                  className="hero-fill-word"
-                  style={{ '--i': i } as CSSProperties}
-                >
-                  {word}{' '}
-                </span>
-              ))}
+              {HERO.taglineLines.map((line, lineIndex) => {
+                // Word index runs on across lines so the fill keeps going.
+                const offset = HERO.taglineLines
+                  .slice(0, lineIndex)
+                  .reduce((count, prev) => count + prev.split(' ').length, 0)
+                return (
+                  <span key={line} className="block">
+                    {line.split(' ').map((word, i) => (
+                      <span
+                        key={i}
+                        className="hero-fill-word"
+                        style={{ '--i': offset + i } as CSSProperties}
+                      >
+                        {word}{' '}
+                      </span>
+                    ))}
+                  </span>
+                )
+              })}
             </p>
             {/* Geist Mono named directly: the font-mono utility's theme
                 variable doesn't resolve, so it falls back to the sans face. */}
@@ -220,7 +230,16 @@ export default function Home() {
                   <dt className="w-12 shrink-0 text-accent-violet">
                     {fact.label}
                   </dt>
-                  <dd className="text-muted">{fact.value}</dd>
+                  {/* Wrap only between " / " items, never inside one
+                      (e.g. at Chat-Chin's hyphen). */}
+                  <dd className="text-muted">
+                    {fact.value.split(' / ').map((item, i) => (
+                      <span key={item}>
+                        {i > 0 && ' / '}
+                        <span className="whitespace-nowrap">{item}</span>
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               ))}
             </dl>

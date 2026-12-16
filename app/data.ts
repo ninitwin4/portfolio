@@ -142,12 +142,16 @@ type BlogPost = {
   uid: string
 }
 
+// Matches the LinkedIn cover headline. The hero sets each entry on its own
+// line; everywhere else (meta description, link previews) joins them.
+const HERO_TAGLINE_LINES = ['I design. I build.', 'I make ideas work.']
+
 export const HERO = {
   name: 'Ni Ni Tin Win',
   // Not shown on the page; used for the browser tab and link previews.
   title: 'Product Builder',
-  // Matches the LinkedIn banner line.
-  tagline: 'I turn real-world problems into AI products that work.',
+  tagline: HERO_TAGLINE_LINES.join(' '),
+  taglineLines: HERO_TAGLINE_LINES,
   // Right-hand column of the hero: a short mono index, label then value.
   facts: [
     { label: 'roots', value: 'design / business / engineering' },
