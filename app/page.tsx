@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Spotlight } from '@/components/ui/spotlight'
 import { Magnetic } from '@/components/ui/magnetic'
 import { TextEffect } from '@/components/ui/text-effect'
@@ -198,20 +198,32 @@ export default function Home() {
             </TextEffect>
           </h1>
 
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-12">
-            <p className="text-xl leading-relaxed text-balance text-foreground">
-              {HERO.tagline}
-            </p>
-            <div className="space-y-3">
-              {HERO.intro.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-base leading-relaxed whitespace-pre-line text-pretty text-muted"
+          <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+            {/* One gradient across the whole line; each word starts pale and
+                fills in turn (CSS only, see .hero-fill-word). */}
+            <p className="hero-display hero-gradient-text text-4xl leading-[1.1] font-bold tracking-[-0.02em] text-balance sm:text-5xl">
+              {HERO.tagline.split(' ').map((word, i) => (
+                <span
+                  key={i}
+                  className="hero-fill-word"
+                  style={{ '--i': i } as CSSProperties}
                 >
-                  {paragraph}
-                </p>
+                  {word}{' '}
+                </span>
               ))}
-            </div>
+            </p>
+            {/* Geist Mono named directly: the font-mono utility's theme
+                variable doesn't resolve, so it falls back to the sans face. */}
+            <dl className="space-y-1 [font-family:var(--font-geist-mono),ui-monospace,monospace] text-sm leading-loose sm:text-base">
+              {HERO.facts.map((fact) => (
+                <div key={fact.label} className="flex gap-4">
+                  <dt className="w-12 shrink-0 text-accent-violet">
+                    {fact.label}
+                  </dt>
+                  <dd className="text-muted">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-2">

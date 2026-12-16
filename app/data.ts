@@ -148,11 +148,11 @@ export const HERO = {
   title: 'Product Builder',
   // Matches the LinkedIn banner line.
   tagline: 'I turn real-world problems into AI products that work.',
-  // Right-hand column of the hero. Mirrors the LinkedIn headline.
-  // "\n" forces a line break (the paragraph uses whitespace-pre-line).
-  intro: [
-    'Product builder with roots in engineering, design, and operations.\nCreator of MatchingEngine, an open-source AI compatibility engine.',
-    'AI systems, product design, and data operations.',
+  // Right-hand column of the hero: a short mono index, label then value.
+  facts: [
+    { label: 'roots', value: 'design / business / engineering' },
+    { label: 'built', value: 'RoomFit / MatchingEngine / Chat-Chin' },
+    { label: 'focus', value: 'AI products, from idea to launch' },
   ],
 }
 

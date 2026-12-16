@@ -105,6 +105,27 @@ html:not(.dark) body::before {
   margin-bottom: -0.15em;
 }
 
+/* Hero tagline: the parent paints the gradient through transparent text, so a
+   word with a solid colour hides it. Each word starts pale and fades to
+   transparent in turn, revealing one continuous gradient. CSS only, so the
+   line still completes if JS never runs; reduced motion skips straight to
+   the filled state. */
+@keyframes word-fill {
+  from {
+    color: color-mix(in srgb, var(--theme-muted) 25%, var(--theme-background));
+  }
+  to {
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fill-word {
+    animation: word-fill 0.7s ease both;
+    animation-delay: calc(1s + var(--i, 0) * 0.12s);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-gradient-text {
     animation: gradient-shift 8s ease infinite;
