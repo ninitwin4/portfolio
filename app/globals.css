@@ -98,6 +98,11 @@ html:not(.dark) body::before {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* The gradient only paints inside the element's box, and tight display
+     line-heights put descenders (g, j, p, y) below it. Extend the box
+     downward without moving anything after it. */
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
