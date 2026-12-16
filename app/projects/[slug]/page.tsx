@@ -66,7 +66,7 @@ function Figure({ media, priority }: { media: Media; priority?: boolean }) {
         className="h-auto w-full"
       />
       {media.caption && (
-        <figcaption className="border-t border-border px-4 py-3 text-sm text-muted">
+        <figcaption className="border-t border-border px-4 py-3 text-base text-muted">
           {media.caption}
         </figcaption>
       )}
@@ -90,24 +90,24 @@ export default async function ProjectPage({ params }: PageProps) {
       <main className="space-y-12 pt-16">
         <header className="space-y-5">
         <Link
-          className="inline-block text-sm text-muted transition-colors hover:text-accent"
+          className="inline-block text-base text-muted transition-colors hover:text-accent"
           href="/#projects"
         >
           ← Back to projects
         </Link>
 
         <div className="space-y-3">
-          <h1 className="text-4xl font-medium leading-tight text-balance text-foreground sm:text-5xl">
+          <h1 className="hero-display hero-gradient-text w-fit text-5xl leading-tight font-bold tracking-[-0.02em] text-balance sm:text-6xl">
             {project.title}
           </h1>
-          <p className="text-lg text-muted">{project.tagline}</p>
+          <p className="text-xl text-muted">{project.tagline}</p>
         </div>
 
         <div className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-xs text-muted"
+              className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-sm text-muted"
             >
               {tag}
             </span>
@@ -122,7 +122,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-sm text-foreground transition-colors hover:border-accent/40 hover:text-accent"
+                className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-base text-foreground transition-colors hover:border-accent/40 hover:text-accent"
               >
                 {link.label}
                 <span aria-hidden="true">↗</span>
@@ -132,7 +132,7 @@ export default async function ProjectPage({ params }: PageProps) {
         )}
 
         {project.archive && (
-          <div className="border-l-2 border-border pl-4 text-sm">
+          <div className="border-l-2 border-border pl-4 text-base">
             <p className="font-medium text-foreground">
               {project.archive.status} · DOI{' '}
               <a
@@ -154,10 +154,10 @@ export default async function ProjectPage({ params }: PageProps) {
       <dl className="grid gap-4 border-y border-border py-5 sm:grid-cols-2">
         {meta.map((row) => (
           <div key={row.label} className="space-y-1">
-            <dt className="font-mono text-xs uppercase tracking-widest text-accent-violet">
+            <dt className="font-mono text-sm uppercase tracking-widest text-accent-violet">
               {row.label}
             </dt>
-            <dd className="text-muted">{row.value}</dd>
+            <dd className="text-lg text-muted">{row.value}</dd>
           </div>
         ))}
       </dl>
@@ -166,17 +166,17 @@ export default async function ProjectPage({ params }: PageProps) {
         {project.sections.map((section, index) => (
           <section key={section.title} className="space-y-4">
             <div className="space-y-1">
-              <span className="font-mono text-xs tracking-widest text-accent-violet">
+              <span className="font-mono text-sm tracking-widest text-accent-violet">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <h2 className="text-2xl font-medium text-foreground">
+              <h2 className="hero-display hero-gradient-text w-fit text-3xl font-bold tracking-[-0.01em]">
                 {section.title}
               </h2>
             </div>
 
             <div className="space-y-4">
               {section.body.map((paragraph) => (
-                <p key={paragraph} className="text-muted">
+                <p key={paragraph} className="text-lg text-muted">
                   {paragraph}
                 </p>
               ))}
@@ -201,7 +201,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
         <div className="border-t border-border pt-6">
           <Link
-            className="text-sm text-muted transition-colors hover:text-accent"
+            className="text-base text-muted transition-colors hover:text-accent"
             href="/#projects"
           >
             ← Back to projects

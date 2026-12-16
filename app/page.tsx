@@ -37,11 +37,33 @@ const HERO_LAST_NAME = 'Tin Win'
 const heroTitleClass =
   'hero-display hero-gradient-text text-[clamp(2.75rem,20vw,5rem)] sm:text-[clamp(2.75rem,9vw,6rem)] font-bold leading-[1.05] tracking-[-0.03em] text-balance'
 
+// Each section opens with a small violet number over a big heading in the
+// hero name's display face and gradient, the same pattern as the case-study
+// sections. w-fit keeps the gradient spanning the words, not the full row.
+const sectionNumberClass =
+  'block font-mono text-sm font-medium tracking-widest text-accent-violet'
 const sectionHeadingClass =
-  'font-mono text-base font-medium uppercase tracking-widest text-accent-violet'
+  'hero-display hero-gradient-text w-fit text-4xl font-bold tracking-[-0.02em] text-balance sm:text-5xl'
+
+function SectionHeading({
+  number,
+  children,
+}: {
+  number: number
+  children: ReactNode
+}) {
+  return (
+    <div className="mb-8 space-y-2">
+      <span aria-hidden="true" className={sectionNumberClass}>
+        {String(number).padStart(2, '0')}
+      </span>
+      <h2 className={sectionHeadingClass}>{children}</h2>
+    </div>
+  )
+}
 
 const pillLinkClass =
-  'group relative inline-flex shrink-0 items-center gap-[1px] rounded-full border border-border bg-surface px-2.5 py-1 text-sm text-foreground transition-colors duration-200 hover:border-accent/40 hover:text-accent'
+  'group relative inline-flex shrink-0 items-center gap-[1px] rounded-full border border-border bg-surface px-3 py-1 text-base text-foreground transition-colors duration-200 hover:border-accent/40 hover:text-accent'
 
 // Projects shown before "View projects". The rest stay in the HTML (for
 // search, Cmd+F and print) and are only hidden until expanded.
@@ -151,11 +173,14 @@ export default function Home() {
       >
         {/* Theme picker up front, so visitors can switch before scrolling.
             The footer has the same control. */}
-        <Container className="absolute inset-x-0 top-6 flex justify-end">
+        <Container
+          width="wide"
+          className="absolute inset-x-0 top-6 flex justify-end"
+        >
           <ThemeSwitch />
         </Container>
 
-        <Container>
+        <Container width="wide">
           {/* Name split around the portrait, always on two lines at every
               width: "Ni Ni (photo)" / "Tin Win". */}
           <h1
@@ -174,14 +199,14 @@ export default function Home() {
           </h1>
 
           <div className="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-12">
-            <p className="text-lg leading-relaxed text-foreground text-balance">
+            <p className="text-xl leading-relaxed text-balance text-foreground">
               {HERO.tagline}
             </p>
             <div className="space-y-3">
               {HERO.intro.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="text-sm leading-relaxed whitespace-pre-line text-pretty text-muted"
+                  className="text-base leading-relaxed whitespace-pre-line text-pretty text-muted"
                 >
                   {paragraph}
                 </p>
@@ -198,7 +223,10 @@ export default function Home() {
           </div>
         </Container>
 
-        <Container className="absolute inset-x-0 bottom-10 hidden sm:block">
+        <Container
+          width="wide"
+          className="absolute inset-x-0 bottom-10 hidden sm:block"
+        >
           <a
             href="#about"
             aria-label="Scroll to about"
@@ -222,7 +250,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <Container className="space-y-24 pb-8">
+      <Container width="wide" className="space-y-24 pb-8">
       <motion.section
         id="about"
         className="scroll-mt-16"
@@ -232,12 +260,10 @@ export default function Home() {
         viewport={SECTION_VIEWPORT}
         transition={sectionRevealTransition}
       >
-        <h2 className={`${sectionHeadingClass} mb-5`}>
-          About
-        </h2>
-        <div className="space-y-4">
+        <SectionHeading number={1}>About</SectionHeading>
+        <div className="max-w-prose space-y-4">
           {ABOUT.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-muted">
+            <p key={paragraph} className="text-lg text-muted">
               {paragraph}
             </p>
           ))}
@@ -254,17 +280,23 @@ export default function Home() {
         viewport={SECTION_VIEWPORT}
         transition={sectionRevealTransition}
       >
-        <h2 className={`${sectionHeadingClass} mb-5`}>
-          Projects
-        </h2>
-        <div id="project-list" className="flex flex-col gap-6">
+        <SectionHeading number={2}>Projects</SectionHeading>
+        {/* The first project runs the full width; the rest sit two up. With
+            three visible that's one big card over a pair, and the expanded
+            list keeps filling in pairs. */}
+        <div id="project-list" className="grid gap-6 sm:grid-cols-2">
           {PROJECTS.map((project, index) => (
             <div
               key={project.slug}
               ref={index === VISIBLE_PROJECTS ? firstRevealedRef : undefined}
               hidden={!showAllProjects && index >= VISIBLE_PROJECTS}
+              className={index === 0 ? 'sm:col-span-2' : undefined}
             >
-              <ProjectCard project={project} priority={index === 0} />
+              <ProjectCard
+                project={project}
+                priority={index === 0}
+                featured={index === 0}
+              />
             </div>
           ))}
         </div>
@@ -294,9 +326,7 @@ export default function Home() {
         viewport={SECTION_VIEWPORT}
         transition={sectionRevealTransition}
       >
-        <h2 className={`${sectionHeadingClass} mb-5`}>
-          Timeline
-        </h2>
+        <SectionHeading number={3}>Timeline</SectionHeading>
         <div className="flex flex-col space-y-2">
           {TIMELINE.map((entry) => (
             <div
@@ -307,13 +337,17 @@ export default function Home() {
                 className="from-accent/20 via-accent-violet/15 to-accent/20 blur-2xl"
                 size={64}
               />
-              <div className="relative h-full w-full rounded-[15px] bg-surface p-4">
+              <div className="relative h-full w-full rounded-[15px] bg-surface p-5">
                 <div className="relative flex w-full flex-col gap-1 sm:flex-row sm:justify-between">
                   <div>
-                    <h3 className="font-normal text-foreground">{entry.title}</h3>
-                    <p className="text-muted">{entry.description}</p>
+                    <h3 className="text-xl font-normal text-foreground">
+                      {entry.title}
+                    </h3>
+                    <p className="mt-1 max-w-prose text-lg text-muted">
+                      {entry.description}
+                    </p>
                   </div>
-                  <p className="shrink-0 font-mono text-sm text-muted">
+                  <p className="shrink-0 font-mono text-base text-muted">
                     {entry.date}
                   </p>
                 </div>
@@ -331,31 +365,33 @@ export default function Home() {
         viewport={SECTION_VIEWPORT}
         transition={sectionRevealTransition}
       >
-        <h2 className={`${sectionHeadingClass} mb-5`}>
-          Contact
-        </h2>
-        <div className="mb-8 space-y-2">
-          <p className="text-2xl font-medium text-foreground text-balance">
-            {CONTACT.heading}
-          </p>
-          <p className="text-muted text-pretty">{CONTACT.intro}</p>
-          {/* Points down at the form; bounces unless motion is reduced. */}
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className={`mt-4 text-accent ${prefersReducedMotion ? '' : 'animate-bounce-slow'}`}
-          >
-            <path d="M6 9l6 6 6-6" />
-          </svg>
+        {/* Two columns from lg up: the invitation on the left, the form on
+            the right. Stacked below that. */}
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+          <div className="space-y-3">
+            <SectionHeading number={4}>{CONTACT.heading}</SectionHeading>
+            <p className="max-w-md text-lg text-pretty text-muted">
+              {CONTACT.intro}
+            </p>
+            {/* Points at the form: down when stacked, right when side by
+                side. Bounces unless motion is reduced. */}
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className={`mt-4 text-accent lg:-rotate-90 ${prefersReducedMotion ? '' : 'animate-bounce-slow'}`}
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </div>
+          <ContactForm />
         </div>
-        <ContactForm />
       </motion.section>
 
       {BLOG_ENABLED && (
@@ -367,9 +403,7 @@ export default function Home() {
           viewport={SECTION_VIEWPORT}
           transition={sectionRevealTransition}
         >
-          <h2 className={`${sectionHeadingClass} mb-3`}>
-            Blog
-          </h2>
+          <SectionHeading number={5}>Blog</SectionHeading>
           <div className="flex flex-col space-y-0">
             <AnimatedBackground
               enableHover

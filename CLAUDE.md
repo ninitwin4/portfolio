@@ -63,8 +63,11 @@ the visitor prefers reduced motion. Project assets live under `public/projects/<
 ### Layout and theming
 
 The root layout deliberately has **no width cap** — each page wraps its own content in
-`components/container.tsx` (`max-w-3xl`) so the homepage hero can run full-bleed. Don't add a
-container to the layout.
+`components/container.tsx` so the homepage hero can run full-bleed. Don't add a container to the
+layout. `Container` has two widths: `reading` (`max-w-3xl`, the default, used by case studies,
+resume and blog) and `wide` (`max-w-6xl`, the homepage). Long paragraphs inside the wide column cap
+their own line length with `max-w-prose`. The footer picks its width from the route to line up
+with the page above it.
 
 Theme is `next-themes` with `attribute="class"`, defaulting to dark. Colors are CSS custom
 properties in `app/globals.css`: `--theme-*` values under `:root` / `.dark`, exposed to Tailwind as

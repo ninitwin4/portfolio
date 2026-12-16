@@ -6,7 +6,6 @@ import { ThemeProvider } from 'next-themes'
 import { Analytics } from '@vercel/analytics/next'
 import { HERO } from './data'
 import { WEBSITE_URL } from '@/lib/constants'
-import { Container } from '@/components/container'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -86,9 +85,7 @@ export default function RootLayout({
             {/* No width cap here - pages own their own Container so the hero
                 can run full-bleed. */}
             <div className="relative w-full flex-1">{children}</div>
-            <Container>
-              <Footer />
-            </Container>
+            <Footer />
           </div>
         </ThemeProvider>
         <Analytics />

@@ -8,7 +8,7 @@ type FormState = {
 }
 
 const inputClass =
-  'w-full rounded-xl bg-surface px-3 py-2 text-sm text-foreground outline-none ring-1 ring-border transition focus:ring-accent/50'
+  'w-full rounded-xl bg-surface px-3.5 py-2.5 text-base text-foreground outline-none ring-1 ring-border transition focus:ring-accent/50'
 
 export function ContactForm() {
   const [formState, setFormState] = useState<FormState>({
@@ -77,7 +77,7 @@ export function ContactForm() {
   return (
     <form className="space-y-4" onSubmit={handleSubmit}>
       <div className="space-y-2">
-        <label className="font-mono text-xs uppercase tracking-wider text-muted" htmlFor="name">
+        <label className="font-mono text-sm uppercase tracking-wider text-muted" htmlFor="name">
           Name
         </label>
         <input
@@ -91,7 +91,7 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <label className="font-mono text-xs uppercase tracking-wider text-muted" htmlFor="email">
+        <label className="font-mono text-sm uppercase tracking-wider text-muted" htmlFor="email">
           Email
         </label>
         <input
@@ -106,7 +106,7 @@ export function ContactForm() {
 
       <div className="space-y-2">
         <label
-          className="font-mono text-xs uppercase tracking-wider text-muted"
+          className="font-mono text-sm uppercase tracking-wider text-muted"
           htmlFor="message"
         >
           Message
@@ -120,7 +120,7 @@ export function ContactForm() {
       </div>
 
       <button
-        className="rounded-full border border-accent/30 bg-foreground px-4 py-2 text-sm text-background transition hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-transparent dark:hover:text-accent"
+        className="rounded-full border border-accent/30 bg-foreground px-5 py-2.5 text-base text-background transition hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-transparent dark:hover:text-accent"
         disabled={formState.status === 'loading'}
         type="submit"
       >
@@ -131,8 +131,8 @@ export function ContactForm() {
         <p
           className={
             formState.status === 'error'
-              ? 'text-sm text-red-600 dark:text-red-400'
-              : 'text-sm text-muted'
+              ? 'text-base text-red-600 dark:text-red-400'
+              : 'text-base text-muted'
           }
         >
           {formState.message}

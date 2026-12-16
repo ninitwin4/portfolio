@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 const olive = 'bg-[#63644F] text-[#EEE9E3]'
 const linen = 'bg-[#EEE9E3] text-[#2B2622]'
 const label =
-  'text-xs uppercase tracking-[0.28em] [font-family:var(--font-at-last-text)]'
+  'text-sm uppercase tracking-[0.28em] [font-family:var(--font-at-last-text)]'
 const wrap = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
 const displayFont = '[font-family:var(--font-at-last-display)]'
 
@@ -80,14 +80,14 @@ export default function AtLastPage() {
           >
             {AT_LAST.title}
           </h1>
-          <p className="max-w-xl text-xl leading-relaxed italic sm:text-2xl">
+          <p className="max-w-xl text-2xl leading-relaxed italic sm:text-3xl">
             {AT_LAST.subtitle}
           </p>
           <dl className="mt-2 grid gap-4 border-t border-[#8A8B74] pt-5 sm:grid-cols-3">
             {AT_LAST.meta.map((row) => (
               <div key={row.label}>
                 <dt className={`${label} text-[#E4E1D6]`}>{row.label}</dt>
-                <dd className="mt-1 text-lg">{row.value}</dd>
+                <dd className="mt-1 text-xl">{row.value}</dd>
               </div>
             ))}
           </dl>
@@ -95,7 +95,7 @@ export default function AtLastPage() {
             href={AT_LAST.website}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${label} inline-flex w-fit items-center gap-1.5 border border-[#E4E1D6]/40 px-2.5 py-1 text-[10px] text-[#E4E1D6] transition-colors hover:border-[#E4E1D6] hover:text-[#EEE9E3]`}
+            className={`${label} inline-flex w-fit items-center gap-1.5 border border-[#E4E1D6]/40 px-3 py-1.5 text-xs text-[#E4E1D6] transition-colors hover:border-[#E4E1D6] hover:text-[#EEE9E3]`}
           >
             Visit the website <span aria-hidden="true">↗</span>
           </a>
@@ -106,7 +106,7 @@ export default function AtLastPage() {
         <div className={`${wrap} grid gap-14 py-16 sm:py-20`}>
           <div className="grid gap-4 md:grid-cols-[1fr_2fr] md:gap-12">
             <h2 className={`${label} text-[#57574A]`}>About the project</h2>
-            <p className="text-xl leading-relaxed italic sm:text-2xl">
+            <p className="text-2xl leading-relaxed italic sm:text-3xl">
               {AT_LAST.about}
             </p>
           </div>
@@ -114,7 +114,7 @@ export default function AtLastPage() {
           <div className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-12">
             <div className="space-y-3">
               <h2 className={`${label} text-[#57574A]`}>My role</h2>
-              <p className="text-lg italic">{AT_LAST.roleLead}</p>
+              <p className="text-xl italic">{AT_LAST.roleLead}</p>
             </div>
             <ol className="grid gap-8 sm:grid-cols-3 sm:gap-6">
               {AT_LAST.role.map((item, index) => (
@@ -125,8 +125,8 @@ export default function AtLastPage() {
                   <span className={`${displayFont} text-3xl text-[#63644F]`}>
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="mt-2 text-xl font-semibold">{item.title}</h3>
-                  <p className="mt-2 flex-1 leading-relaxed">{item.body}</p>
+                  <h3 className="mt-2 text-2xl font-semibold">{item.title}</h3>
+                  <p className="mt-2 flex-1 text-lg leading-relaxed">{item.body}</p>
                   <p
                     className={`${label} mt-4 border-t border-[#B5A99C] pt-3 text-[#57574A]`}
                   >

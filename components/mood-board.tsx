@@ -104,7 +104,7 @@ export function MoodBoard({ board }: { board: MoodBoardData }) {
         </div>
       </div>
       {board.caption && (
-        <figcaption className="text-muted text-sm text-pretty">
+        <figcaption className="text-base text-pretty text-muted">
           {board.caption}
         </figcaption>
       )}
