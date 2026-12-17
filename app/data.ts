@@ -174,15 +174,21 @@ export const HERO_LINKS: HeroLink[] = [
     : []),
 ]
 
+// Read top to bottom: the paragraphs, a pull quote set in italic serif, then
+// the closing line, which links to the contact section.
 export const ABOUT = {
   paragraphs: [
-    'I spent years operating and designing systems before realizing I wanted to be the person building them.',
-    "Today I'm an operator turned builder. I combine product thinking, design, and hands-on engineering to turn ambiguous problems into working products.",
-    'I built MatchingEngine, an open-source compatibility engine that bounds what the model can influence and validates its output in code, with an eval harness that catches ungrounded reasoning. Before that, a real-time voice agent wired to three live APIs, built and demoed in a day. Python, FastAPI, React.',
-    "Now I'm building RoomFit, a room-matching platform in San Francisco.",
-    'At an AI robotics startup, I joined with no prior experience in the field and was promoted after seven months. I automated a manual scheduling process, cutting planning from 5 hours to 1.5, and trained operators as the operation scaled from 25 to 130 across 10 sites. That work was the human layer behind AI training data.',
-    "Operations taught me how systems break. Design taught me how to make them legible. Engineering let me ship the fix. If you're building something and think there could be a fit, feel free to reach out.",
+    'I’ve been a founder, worked in product design, and spent two years in robotics data operations. Today, I bring that experience to designing and building AI products.',
+    'I’m building RoomFit to help San Francisco renters find rooms that fit the way they live. I built MatchingEngine, an open-source tool that uses AI to refine compatibility scores. Alongside my own projects, I help startup founders with product design and strategy.',
+    'At an AI robotics startup, I was promoted after seven months and automated weekly scheduling, cutting planning time from five hours to an hour and a half.',
   ],
+  quote:
+    'Operations taught me how systems break. Design taught me how to make them legible. Engineering let me ship the fix.',
+  cta: {
+    text: 'If you’re building something and think there might be a fit,',
+    link: 'I’d love to hear from you',
+    href: '#contact',
+  },
 }
 
 export const PROJECTS: Project[] = [

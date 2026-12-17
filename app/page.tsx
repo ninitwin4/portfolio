@@ -37,26 +37,16 @@ const HERO_LAST_NAME = 'Tin Win'
 const heroTitleClass =
   'hero-display hero-gradient-text text-[clamp(2.75rem,20vw,5rem)] sm:text-[clamp(2.75rem,9vw,6rem)] font-bold leading-[1.05] tracking-[-0.03em] text-balance'
 
-// Each section opens with a small violet number over a big heading in the
-// hero name's display face and gradient, the same pattern as the case-study
-// sections. w-fit keeps the gradient spanning the words, not the full row.
-const sectionNumberClass =
-  'block font-mono text-sm font-medium tracking-widest text-accent-violet'
+// Each section opens with a big heading in the hero name's display face and
+// gradient. w-fit keeps the gradient spanning the words, not the full row.
+// The spacing sits on a wrapper because .hero-gradient-text sets its own
+// negative bottom margin (the descender fix) and would cancel mb-8.
 const sectionHeadingClass =
   'hero-display hero-gradient-text w-fit text-4xl font-bold tracking-[-0.02em] text-balance sm:text-5xl'
 
-function SectionHeading({
-  number,
-  children,
-}: {
-  number: number
-  children: ReactNode
-}) {
+function SectionHeading({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-8 space-y-2">
-      <span aria-hidden="true" className={sectionNumberClass}>
-        {String(number).padStart(2, '0')}
-      </span>
+    <div className="mb-8">
       <h2 className={sectionHeadingClass}>{children}</h2>
     </div>
   )
@@ -291,13 +281,24 @@ export default function Home() {
         viewport={SECTION_VIEWPORT}
         transition={sectionRevealTransition}
       >
-        <SectionHeading number={1}>About</SectionHeading>
-        <div className="max-w-prose space-y-4">
+        <SectionHeading>About</SectionHeading>
+        <div className="max-w-prose space-y-6 text-lg leading-relaxed text-muted sm:text-xl">
           {ABOUT.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-lg text-muted">
-              {paragraph}
-            </p>
+            <p key={paragraph}>{paragraph}</p>
           ))}
+          <blockquote className="quote-serif border-l-[3px] border-border py-1 pl-6 text-2xl leading-snug text-foreground sm:text-3xl">
+            {ABOUT.quote}
+          </blockquote>
+          <p className="text-foreground">
+            {ABOUT.cta.text}{' '}
+            <a
+              href={ABOUT.cta.href}
+              className="text-accent-violet underline decoration-1 underline-offset-4 hover:decoration-2"
+            >
+              {ABOUT.cta.link}
+            </a>
+            .
+          </p>
         </div>
       </motion.section>
 
@@ -311,7 +312,7 @@ export default function Home() {
         viewport={SECTION_VIEWPORT}
         transition={sectionRevealTransition}
       >
-        <SectionHeading number={2}>Projects</SectionHeading>
+        <SectionHeading>Projects</SectionHeading>
         {/* The first project runs the full width; the rest sit two up. With
             three visible that's one big card over a pair, and the expanded
             list keeps filling in pairs. */}
@@ -357,7 +358,7 @@ export default function Home() {
         viewport={SECTION_VIEWPORT}
         transition={sectionRevealTransition}
       >
-        <SectionHeading number={3}>Timeline</SectionHeading>
+        <SectionHeading>Timeline</SectionHeading>
         <div className="flex flex-col space-y-2">
           {TIMELINE.map((entry) => (
             <div
@@ -400,7 +401,7 @@ export default function Home() {
             the right. Stacked below that. */}
         <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
           <div className="space-y-3">
-            <SectionHeading number={4}>{CONTACT.heading}</SectionHeading>
+            <SectionHeading>{CONTACT.heading}</SectionHeading>
             <p className="max-w-md text-lg text-pretty text-muted">
               {CONTACT.intro}
             </p>
@@ -434,7 +435,7 @@ export default function Home() {
           viewport={SECTION_VIEWPORT}
           transition={sectionRevealTransition}
         >
-          <SectionHeading number={5}>Blog</SectionHeading>
+          <SectionHeading>Blog</SectionHeading>
           <div className="flex flex-col space-y-0">
             <AnimatedBackground
               enableHover

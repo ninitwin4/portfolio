@@ -87,6 +87,11 @@ html:not(.dark) body::before {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
+.quote-serif {
+  font-family: var(--font-quote), ui-serif, Georgia, serif;
+  font-style: italic;
+}
+
 .hero-gradient-text {
   background-image: linear-gradient(
     to right,

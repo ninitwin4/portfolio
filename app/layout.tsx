@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Poppins } from 'next/font/google'
+import { Fraunces, Geist, Geist_Mono, Poppins } from 'next/font/google'
 import './globals.css'
 import { Footer } from './footer'
 import { ThemeProvider } from 'next-themes'
@@ -65,6 +65,14 @@ const displayFont = Poppins({
   weight: '700',
 })
 
+// Italic serif for the About pull quote only.
+const quoteFont = Fraunces({
+  variable: '--font-quote',
+  subsets: ['latin'],
+  style: 'italic',
+  weight: '500',
+})
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -73,7 +81,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geist.variable} ${geistMono.variable} ${displayFont.variable} font-sans tracking-tight antialiased`}
+        className={`${geist.variable} ${geistMono.variable} ${displayFont.variable} ${quoteFont.variable} font-sans tracking-tight antialiased`}
       >
         <ThemeProvider
           enableSystem={false}
