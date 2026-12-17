@@ -286,8 +286,10 @@ export default function Home() {
           {ABOUT.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <blockquote className="quote-serif border-l-[3px] border-border py-1 pl-6 text-2xl leading-snug text-foreground sm:text-3xl">
-            {ABOUT.quote}
+          <blockquote className="quote-serif border-l-[3px] border-border py-1 pl-6 text-2xl leading-snug text-pretty text-foreground sm:text-3xl">
+            {/* A no-break space before the last word stops it wrapping onto a
+                line of its own ("the fix." always travels together). */}
+            {ABOUT.quote.replace(/ (\S+)$/, '\u00a0$1')}
           </blockquote>
           <p className="text-foreground">
             {ABOUT.cta.text}{' '}
