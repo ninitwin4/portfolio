@@ -126,8 +126,8 @@ html:not(.dark) body::before {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-fill-word {
-    animation: word-fill 0.7s ease both;
-    animation-delay: calc(1s + var(--i, 0) * 0.12s);
+    animation: word-fill 1.2s ease both;
+    animation-delay: calc(1s + var(--i, 0) * 0.2s);
   }
 }
 
